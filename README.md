@@ -15,10 +15,6 @@
 
 Official repository for the paper **"Can MLLMs Reason About Visual Persuasion? Evaluating the Efficacy and Faithfulness of Reasoning"**
 
-<p align="center"><img src="assets/teaser.png" width="90%"></p>
-
-<p align="center"><sub><b>Left:</b> PVP image–message pairs with per-annotator scores, binary votes, and the aggregated label. <b>Right:</b> the message-relevance shortcut — the model calls the image persuasive because a coffee machine is present, although humans labeled it unpersuasive.</sub></p>
-
 ## TL;DR
 
 Asking MLLMs to reason before judging whether an image is persuasive often **hurts** accuracy. We show that (1) supervised fine-tuning on **diverse teacher-generated rationales** improves visual persuasiveness prediction, and (2) a **three-dimensional faithfulness framework** reveals that prediction accuracy and rationale faithfulness do not align.
@@ -43,8 +39,8 @@ Asking MLLMs to reason before judging whether an image is persuasive often **hur
 ## News
 
 - **[2026.12]** Released Gemma-3-4B checkpoints for Reasoning-SFT, GRPO, and GRPO-Ans on [Hugging Face](#checkpoints).
-- **[2026.05]** Paper released on [arXiv](https://arxiv.org/abs/2605.08965).
-- **[TODO]** Code and rationales.
+- **[2026.12]** Paper released on [arXiv](https://arxiv.org/abs/2605.08965).
+- **[2026.12]** Code and rationales.
 
 ## Checkpoints
 
