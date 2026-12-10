@@ -330,4 +330,4 @@ We thank the authors of the PVP dataset and the developers of the open-source mo
 ## License
 
 <!-- TODO: choose a license (e.g., MIT for code) -->
-The code is released under the TODO License. The model checkpoints are derivatives of Gemma 3 and are subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms). Use of the PVP data is subject to its original license.
+The code is released under the Apache License 2.0 License. The model checkpoints are derivatives of Gemma 3 and are subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms). Use of the PVP data is subject to its original license.
