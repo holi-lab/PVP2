@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2605.08965"><img src="https://img.shields.io/badge/arXiv-2605.08965-b31b1b.svg" alt="arXiv"></a>
-  <a href="https://huggingface.co/holi-lab"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Models-yellow" alt="Models"></a>
+  <a href="https://huggingface.co/holi-lab/gemma-reasoning-sft"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Models-yellow" alt="Models"></a>
   <!-- TODO: uncomment once released -->
   <!-- <a href="https://huggingface.co/datasets/TODO"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Dataset-blue" alt="Dataset"></a> -->
   <img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python">
