@@ -148,30 +148,25 @@ Output exactly in this format:
 
 ## Repository Structure
 
-<!-- TODO: update to match the actual layout -->
-
 ```
 .
-├── configs/                  # Training and evaluation configs
-├── data/                     # PVP consensus subset construction
-├── rationale_generation/     # Dual-axis teacher rationale generation
-├── training/                 # Reasoning-SFT and GRPO
-├── evaluation/
-│   ├── prediction/           # Balanced accuracy, precision / recall
-│   └── faithfulness/         # Groundedness, consistency, sensitivity
-├── scripts/                  # End-to-end shell scripts
-└── assets/                   # Figures for this README
+├── training/
+│   └── gemma/                # Reasoning-SFT for Gemma-3-4B-IT: training, two-turn inference, metrics
+├── LICENSE
+└── README.md
 ```
+
+Training code for the other students and for GRPO / GRPO-Ans, rationale generation, and faithfulness evaluation will be added.
 
 ## Installation
 
 ```bash
-git clone https://github.com/<ORG>/<REPO>.git
-cd <REPO>
+git clone https://github.com/holi-lab/PVP2.git
+cd PVP2
 
 conda create -n vp-reason python=3.10 -y
 conda activate vp-reason
-pip install -r requirements.txt
+pip install -r training/gemma/requirements.txt
 ```
 
 Some steps call OpenAI models: GPT-5 for rationale-to-decision consistency judging and rationale-to-edit conversion, and GPT-6-astra for rationale-to-image groundedness judging. Set your key before running them:
@@ -192,14 +187,7 @@ This raises Krippendorff's α from **0.151** (raw 0–10 scores) to 0.292 (binar
 
 For each of five random seeds, we split the retained pairs **by message** (no message appears in both splits) while keeping labels balanced. On average, the training split has 823 pairs (309 messages) and the test split has 206 pairs (79 messages).
 
-We do not redistribute PVP images. Download PVP from the original source, then run:
-
-```bash
-# TODO: confirm script name and arguments
-python data/build_consensus_subset.py \
-    --pvp_dir /path/to/PVP \
-    --out_dir data/processed
-```
+We do not redistribute PVP images. Download PVP from the original source and place the images under `data/images/`. See [`training/gemma/README.md`](training/gemma/README.md#data-format) for the expected training and test file format.
 
 ## Rationale Generation
 
@@ -268,12 +256,11 @@ Each student is paired with a teacher from the same model family to mitigate fea
 </details>
 
 ```bash
-# Reasoning-SFT
-bash scripts/train_reasoning_sft.sh <STUDENT_MODEL>
-
-# GRPO (answer-only reward)
-bash scripts/train_grpo.sh <STUDENT_MODEL>
+# Reasoning-SFT for Gemma-3-4B-IT: epoch selection on a validation split, then retraining on the full training split
+bash training/gemma/train_reasoning_sft.sh
 ```
+
+See [`training/gemma/README.md`](training/gemma/README.md) for data paths, options, and inference. The released Gemma checkpoints were trained with a separate DeepSpeed-based codebase that will be added later, so adapters from this script will not exactly match them.
 
 ## Evaluation
 
@@ -282,9 +269,14 @@ bash scripts/train_grpo.sh <STUDENT_MODEL>
 We report **balanced accuracy**, along with F1, precision, and recall on the persuasive class, averaged over five random seeds.
 
 ```bash
-python evaluation/prediction/evaluate.py \
-    --model <MODEL_OR_CKPT> \
-    --data data/processed/test.jsonl
+# Two-turn inference, then metrics (Gemma-3-4B-IT)
+python training/gemma/inference.py \
+    --model-path <ADAPTER_DIR or base> \
+    --data-path data/reasoning_sft/test.json \
+    --save-path outputs/preds.jsonl
+python training/gemma/eval_metrics.py \
+    --preds outputs/preds.jsonl \
+    --data data/reasoning_sft/test.json
 ```
 
 ### Rationale Faithfulness
